@@ -28,6 +28,13 @@ window.SERIES = [
     summary: "",
     sermons: [
       {
+        title: "The End of the World as We Know It",
+        date: "12/6/2026",
+        scripture: "",
+        summary: "",
+        video: "https://www.youtube.com/embed/1qC6Ulqko_U",
+      },
+      {
         title: "Christ Our Hope",
         date: "11/29/2026",
         scripture: "",
