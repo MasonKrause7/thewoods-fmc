@@ -1,5 +1,9 @@
 /*
   Sermon series for the Sermons page.
+  New sermons are added from YouTube every morning (tools/add_sermons.py), into
+  the first series below. When a new series starts, add it here by hand.
+  To keep a sermon off the site, comment out its block instead of deleting it.
+
   Put the newest series first, and the newest sermon first inside it.
   The page also sorts by date, so a sermon added at the top stays at the top.
 

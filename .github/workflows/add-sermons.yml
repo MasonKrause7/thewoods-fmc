@@ -1,0 +1,40 @@
+# Adds new sermons from YouTube to js/sermons.js. Pushing to main makes Vercel publish them.
+# To run it right away: Actions tab > Add new sermons > Run workflow.
+name: Add new sermons
+
+on:
+  schedule:
+    - cron: "23 11 * * *" # Every morning, 6:23 or 7:23 in Michigan
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-sermons
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Check YouTube
+        run: python3 tools/add_sermons.py
+
+      # Runs even if one title couldn't be read, so the others still go out.
+      - name: Publish
+        if: ${{ !cancelled() }}
+        run: |
+          if git diff --quiet -- js/sermons.js; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          node --check js/sermons.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add latest sermon from YouTube" -- js/sermons.js
+          git push
