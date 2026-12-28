@@ -32,6 +32,13 @@ window.SERIES = [
     summary: "",
     sermons: [
       {
+        title: "Peace On Earth",
+        date: "12/20/2026",
+        scripture: "",
+        summary: "",
+        video: "https://www.youtube.com/embed/dQa5B-xNgsE",
+      },
+      {
         title: "Good News",
         date: "12/13/2026",
         scripture: "",
