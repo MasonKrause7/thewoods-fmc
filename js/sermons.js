@@ -32,6 +32,13 @@ window.SERIES = [
     summary: "",
     sermons: [
       {
+        title: "What Christmas Means for New Year's resolutions",
+        date: "12/27/2026",
+        scripture: "",
+        summary: "",
+        video: "https://www.youtube.com/embed/Ayq5HzY1eDA",
+      },
+      {
         title: "Peace On Earth",
         date: "12/20/2026",
         scripture: "",
